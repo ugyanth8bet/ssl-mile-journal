@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>米乐 · 知识库入口</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fce7d9 0%, #fbe2cf 35%, #f6d5b8 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrap {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* 暖色渐变 + 白色卡片基调 */
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(185, 120, 70, 0.12), 0 2px 6px rgba(0,0,0,0.03);
+      padding: 2.2rem 2.4rem;
+      margin-bottom: 2.2rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    h1, h2, h3 {
+      font-weight: 540;
+      letter-spacing: -0.01em;
+      color: #3d2c1f;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    h1 small {
+      font-size: 1rem;
+      font-weight: 380;
+      color: #7f6856;
+      letter-spacing: 0.02em;
+      background: #f3e7de;
+      padding: 0.2rem 0.9rem;
+      border-radius: 60px;
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.3rem;
+      border-left: 5px solid #d9b69a;
+      padding-left: 0.9rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.2rem 0 0.5rem 0;
+      color: #5a4231;
+    }
+
+    p {
+      line-height: 1.65;
+      color: #2e241d;
+      margin-bottom: 1rem;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: #9f6f4b;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      color: #6f4a2b;
+      border-bottom-color: #c8a282;
+    }
+
+    /* 圆角按钮感链接：用于特定强调 */
+    .button-link {
+      display: inline-block;
+      background: #f4e7dd;
+      color: #4f3727;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 480;
+      border: none;
+      border-bottom: none;
+      box-shadow: 0 1px 3px rgba(110, 70, 40, 0.08);
+      transition: background 0.2s, transform 0.1s;
+      line-height: 1.4;
+    }
+
+    .button-link:hover {
+      background: #ebd6c6;
+      color: #3d281b;
+      border-bottom: none;
+      transform: translateY(-1px);
+    }
+
+    /* 目录感网格 */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin: 1.2rem 0 0.2rem 0;
+    }
+
+    .index-item {
+      background: #fbf5f0;
+      border-radius: 18px;
+      padding: 1.2rem 0.9rem;
+      text-align: center;
+      border: 1px solid #eedfd3;
+      transition: box-shadow 0.2s;
+    }
+
+    .index-item .label {
+      font-size: 0.9rem;
+      color: #5d4737;
+      margin-bottom: 0.25rem;
+    }
+
+    .index-item .value {
+      font-size: 1.1rem;
+      font-weight: 480;
+      color: #3b2a1e;
+    }
+
+    .index-item a {
+      border-bottom: none;
+    }
+
+    /* 提示区、信息区 */
+    .tip-box {
+      background: #f9f0e8;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0 0.8rem 0;
+      border-left: 6px solid #cbaa8f;
+    }
+
+    .faq-mini {
+      margin-top: 1.2rem;
+    }
+
+    .faq-q {
+      font-weight: 530;
+      color: #3f2e20;
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-a {
+      color: #493a2c;
+      margin-bottom: 1.2rem;
+      padding-left: 0.6rem;
+    }
+
+    .meta-note {
+      font-size: 0.9rem;
+      color: #786353;
+      background: #f5ebe2;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 640px) {
+      body { padding: 1.2rem 1rem; }
+      .card { padding: 1.6rem 1.4rem; border-radius: 22px; }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.3rem; }
+      .index-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      .index-item { padding: 1rem 0.5rem; }
+    }
+
+    @media (max-width: 400px) {
+      .index-grid { grid-template-columns: 1fr; }
+      h1 small { font-size: 0.8rem; }
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: #e6d5c6;
+      margin: 1.6rem 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Hero 标题区 -->
+  <div class="card" style="padding-bottom: 1.8rem;">
+    <h1>
+      <span>米乐</span>
+      <small>知识库 · 对照索引</small>
+    </h1>
+    <p style="font-size: 1.1rem; color: #4a3a2b; max-width: 80%;">
+      日常查询·延伸阅读·信息梳理
+    </p>
+    <p style="margin-top: 0.3rem; color: #5f4b39;">
+      围绕 <a href="https://ssl-mile.com">米乐</a> 整理的结构化内容入口，方便快速定位与对照。
+    </p>
+  </div>
+
+  <!-- 目录感布局：卡片式索引网格 -->
+  <div class="card">
+    <h2>📂 内容目录</h2>
+    <div class="index-grid">
+      <div class="index-item">
+        <div class="label">基础概念</div>
+        <div class="value"><a href="https://ssl-mile.com" class="button-link">米乐</a></div>
+      </div>
+      <div class="index-item">
+        <div class="label">用法场景</div>
+        <div class="value"><a href="https://ssl-mile.com" class="button-link">米乐</a></div>
+      </div>
+      <div class="index-item">
+        <div class="label">相关资源</div>
+        <div class="value"><a href="https://ssl-mile.com" class="button-link">米乐</a></div>
+      </div>
+      <div class="index-item">
+        <div class="label">常见问题</div>
+        <div class="value"><a href="https://ssl-mile.com" class="button-link">米乐</a></div>
+      </div>
+    </div>
+    <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #5e4a39;">
+      每个条目均指向 <a href="https://ssl-mile.com" style="border-bottom: 1.5px solid #d9b99f;">米乐</a> 对应内容，便于纵向比较与快速跳转。
+    </p>
+  </div>
+
+  <!-- 说明区：日常查询 + 对照 -->
+  <div class="card">
+    <h2>📖 日常查询 · 对照说明</h2>
+    <p>
+      当需要核实某个概念、对比不同表述或回顾使用细节时，可以将 <a href="https://ssl-mile.com">米乐</a> 作为固定参考源。
+      页面按主题组织，每个条目均附带简明定义与关联索引，适合反复查阅。
+    </p>
+    <p>
+      例如：在查阅「基础术语」时，右侧会列出相近条目，点击即可跳转对照，减少来回翻找的时间。
+    </p>
+
+    <div class="tip-box">
+      <strong>💡 提示：</strong> 使用浏览器「查找」功能 (Ctrl+F / Cmd+F) 可快速定位关键词；<a href="https://ssl-mile.com">米乐</a> 的页面内锚点已做编号，方便引用。
+    </div>
+  </div>
+
+  <!-- 提示区 + 相关信息区合并 -->
+  <div class="card">
+    <h2>📌 使用提示</h2>
+    <p>
+      以下情况推荐先查阅 <a href="https://ssl-mile.com">米乐</a> 中的对应章节：
+    </p>
+    <ul style="margin-left: 1.5rem; line-height: 1.7; color: #2e241d; list-style: '· '; padding-left: 0.5rem;">
+      <li>需要确认某个定义的标准表述时</li>
+      <li>对比不同来源的差异，以 <a href="https://ssl-mile.com">米乐</a> 为基准</li>
+      <li>撰写材料前梳理框架与关键词</li>
+      <li>延伸阅读中遇到不熟悉的术语，回查索引</li>
+    </ul>
+
+    <!-- 相关信息区（FAQ摘要） -->
+    <hr>
+    <h3>❓ 常见问题（FAQ 摘要）</h3>
+    <div class="faq-mini">
+      <div class="faq-q">Q1: 如何快速找到某个具体条目？</div>
+      <div class="faq-a">在 <a href="https://ssl-mile.com">米乐</a> 页面顶部有目录锚点，或直接使用页面内搜索。</div>
+
+      <div class="faq-q">Q2: 这些内容多久更新一次？</div>
+      <div class="faq-a">随知识库迭代同步修订，每次更新会在首页注明日期。</div>
+
+      <div class="faq-q">Q3: 能否引用这里的定义？</div>
+      <div class="faq-a">建议以 <a href="https://ssl-mile.com">米乐</a> 原文为准，引用时注明来源。</div>
+    </div>
+  </div>
+
+  <!-- 底部信息区：延伸阅读方向 -->
+  <div class="card" style="background: #faf5ef;">
+    <h2>🔗 延伸阅读方向</h2>
+    <p>
+      除了直接查阅，还可以关注以下几个关联角度：
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 0.6rem;">
+      <span class="meta-note">📘 术语对照表</span>
+      <span class="meta-note">📗 应用场景梳理</span>
+      <span class="meta-note">📙 历史变更记录</span>
+      <span class="meta-note">📕 常见误区</span>
+    </div>
+    <p style="margin-top: 1.2rem;">
+      以上方向均可在 <a href="https://ssl-mile.com">米乐</a> 中找到对应模块或入口链接。页面持续补充，欢迎定期回看。
+    </p>
+    <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #7b6452; border-top: 1px solid #eadacd; padding-top: 0.8rem;">
+      保持清晰 · 平实 · 可对照
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
